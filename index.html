@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
+<style>
+    body {
+        background: #e1f5f3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+        width: 320px;
+        padding: 20px;
+        background: #add8e6;
+        border-radius: 15px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .screen-container {
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: bold;
+        font-size: 20px;
+        color: #333;
+    }
+
+    #screen {
+        width: 100%;
+        height: 50px;
+        font-size: 25px;
+        padding: 5px;
+        background:#ffffff;
+        text-align: right;
+        border-radius: 8px;
+        border: 1px solid #aaa;
+        margin-bottom: 15px;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 18px;
+        border-radius: 10px;
+        background:#ffffff;
+        transition: 0.2s;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #d0d4da;
+        transform: scale(1.05);
+    }
+    .op {background: #ffc107;}
+    .op:hover {background: #ffa07a;}
+    .sci {background: #4682b4;}
+    .sci:hover {background: #6495ed;}
+    .clear {background: #e74c3c;}
+    .clear:hover {background: #ff6b6b;}
+    .del {background: #ff6961;}
+    .del:hover {background: #ff8c69;}
+    .equals {background: #34c759;}
+    .equals:hover {background: #8bc34a;}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class ="screen-container"></div>
+    
+    <input type="text" id="screen" disabled>
+    <div class="buttons">
+       
+        <button class = "clear" onclick="clearInput()">C</button>
+        <button class = "del" onclick="deleteInput()">DEL</button>
+        <button class = "sci" onclick="press('(')">(</button>
+        <button class = "sci" onclick="press(')')">)</button>
+
+        <button class = "sci" onclick="press('sin(')">sin</button>
+        <button class = "sci" onclick="press('cos(')">cos</button>
+        <button class = "sci" onclick="press('tan(')">tan</button>
+        <button class = "sci" onclick="press('π')">π</button>
+
+         <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class = "op" onclick="press('/')">/</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class = "op" onclick="press('*')">*</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class = "op" onclick="press('-')">-</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class = "equals" onclick="equals()">=</button>
+        <button class = "op" onclick="press('+')">+</button>
+    </div>
+</div>
+
+</body>
+</html>
+<script src="calcu.js"></script>
